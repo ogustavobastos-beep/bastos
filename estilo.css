@@ -1,7 +1,7 @@
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* Paleta BASTOS: ciano #00F0FF, verde #00FF88, azul #0077FF, noite técnica #10172A, abismo escuro #0B0F19.
    Só modo escuro. O roxo identifica a segunda pessoa; âmbar e vermelho são avisos. */
-:root{color-scheme:dark;--fundo:#0b0f19;--papel:#10172a;--papel2:#1a2540;--linha:#27334f;--contorno:#53678f;--tinta:#eef4fc;--tinta2:#a3b3cc;--marca:#00f0ff;--marca-tinta:#04141c;--barra:linear-gradient(90deg,#0077ff,#00f0ff 55%,#00ff88);--trilho:#223050;--p1:#00d9f0;--p2:#b98bff;--ok:#00ff88;--erro:#ff7b7b;--erro-f:#33161f;--alerta:#ffb84d;--alerta-f:#2e2213;--sombra:0 -1px 0 #33456a;--grade:rgba(83,103,143,.11)}
+:root{color-scheme:dark;--fundo:#0b0f19;--papel:#10172a;--papel2:#1a2540;--linha:#27334f;--contorno:#53678f;--tinta:#eef4fc;--tinta2:#a3b3cc;--marca:#00f0ff;--marca-tinta:#04141c;--barra:linear-gradient(90deg,#0077ff,#00f0ff 55%,#00ff88);--trilho:#223050;--p1:#00d9f0;--p2:#b98bff;--pc:#c9d5ea;--fx:#4a90ff;--pr:#00c97b;--ok:#00ff88;--erro:#ff7b7b;--erro-f:#33161f;--alerta:#ffb84d;--alerta-f:#2e2213;--sombra:0 -1px 0 #33456a;--grade:rgba(83,103,143,.11)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fundo) linear-gradient(var(--grade) 1px,transparent 1px) 0 0/44px 44px;background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);color:var(--tinta);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -56,7 +56,7 @@ header h1{line-height:1.15;letter-spacing:.02em}
 .pesos>button{flex:1;padding:6px 4px;border-radius:10px;text-align:center}
 .pesos .num{font-size:20px;font-weight:650;display:block}
 .ponto{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;flex:none}
-.p1{background:var(--p1)}.p2{background:var(--p2)}
+.p1{background:var(--p1)}.p2{background:var(--p2)}.pc{background:var(--pc)}.fx{background:var(--fx)}.pr{background:var(--pr)}
 .acerto{display:flex;align-items:center;gap:12px}
 .acerto>div{flex:1}
 .acerto .num{font-size:19px;font-weight:650;display:block;line-height:1.25}
@@ -74,7 +74,7 @@ header h1{line-height:1.15;letter-spacing:.02em}
 .meses .pilha i{display:block}.meses .pilha i:first-child{border-radius:4px 4px 0 0}
 .meses .nm{font-size:13px;margin-top:5px;padding-top:4px;border-top:1px solid var(--linha);width:100%;text-align:center}
 .meses button[aria-pressed=true] .nm{font-weight:700}
-.legenda{display:flex;gap:16px;font-size:14px;margin-bottom:8px;color:var(--tinta2)}
+.legenda{display:flex;flex-wrap:wrap;row-gap:4px;gap:16px;font-size:14px;margin-bottom:8px;color:var(--tinta2)}
 .leitor{display:block;width:100%;text-align:center}
 .visor{display:grid;place-items:center;position:relative;height:118px;margin:12px 0 10px;border-radius:10px;background:linear-gradient(#00ff88,#00ff88) 0 0/26px 2px,linear-gradient(#00ff88,#00ff88) 0 0/2px 26px,linear-gradient(#00ff88,#00ff88) 100% 0/26px 2px,linear-gradient(#00ff88,#00ff88) 100% 0/2px 26px,linear-gradient(#00ff88,#00ff88) 0 100%/26px 2px,linear-gradient(#00ff88,#00ff88) 0 100%/2px 26px,linear-gradient(#00ff88,#00ff88) 100% 100%/26px 2px,linear-gradient(#00ff88,#00ff88) 100% 100%/2px 26px,#080c15;background-repeat:no-repeat;border-radius:0}
 .visor .qr svg{width:68px;height:68px;display:block;color:#c9d6ea}
@@ -117,6 +117,32 @@ header h1{line-height:1.15;letter-spacing:.02em}
 .vazio{text-align:center;padding:36px 20px;color:var(--tinta2)}
 .vazio .btn{margin-top:14px}
 .adiciona{display:flex;gap:8px;margin-top:10px}
+.conjunta{margin-top:2px;padding:6px 10px;min-height:40px;border-radius:10px}
+/* contas fixas */
+.vencendo{background:var(--alerta-f);border:1px solid var(--alerta);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.vencendo button{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;min-height:46px;padding:8px 14px;color:var(--alerta);border-top:1px solid rgba(255,184,77,.25)}
+.vencendo button:first-child{border-top:0}.vencendo .num{white-space:nowrap;font-weight:600}
+.pagar{display:flex;gap:16px}.pagar>div{flex:1}.pagar .num{display:block;font-size:22px;font-weight:700}
+.conta{display:flex;align-items:center;border-top:1px solid var(--linha)}.conta:first-child{border-top:0}
+.conta .linha{border-top:0;padding-left:4px;min-width:0}
+.conta .linha .v{text-align:right}.conta .linha .v small{display:block;font-weight:400;font-size:12px;color:var(--tinta2)}
+.linha .m .atrasada{color:var(--erro)}.linha .m .perto{color:var(--alerta)}
+.dia button{color:var(--marca);padding:8px 4px;margin:-8px 0}
+.carrossel{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 6px;scroll-snap-type:x proximity;scroll-padding:16px;scrollbar-width:none}.carrossel::-webkit-scrollbar{display:none}
+.carrossel button{flex:none;width:104px;min-height:92px;padding:10px 8px;border:1px solid var(--contorno);border-radius:14px;background:var(--papel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.2;text-align:center;scroll-snap-align:start}
+.carrossel svg{width:28px;height:28px;color:var(--marca);flex:none}.carrossel .nova{background:var(--marca);border-color:var(--marca);color:var(--marca-tinta);font-weight:600}.carrossel .nova svg{color:inherit}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grade .chip{justify-content:center;padding:6px 4px}
+.marca{flex:none;width:54px;min-height:56px;display:grid;place-items:center}
+.marca svg{width:28px;height:28px;padding:4px;border-radius:50%;border:2px solid var(--contorno);color:transparent}
+.marca[aria-pressed=true] svg{background:var(--ok);border-color:var(--ok);color:var(--marca-tinta);stroke-width:3}
+.nota-info{background:var(--papel2);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:12px}
+.seg.duplo{margin:2px 0 12px}
+.seg.duplo button{font-size:14px;line-height:1.2}
+.comparar.valores{table-layout:auto;font-size:14px}.comparar.valores th,.comparar.valores td{padding:8px 0 8px 8px}.comparar.valores th:first-child{padding-left:0;overflow-wrap:normal}.comparar.valores td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.comparar.valores tr:first-child th{text-align:right}.comparar.valores .soma>*{font-weight:700;color:var(--tinta);border-top:2px solid var(--contorno)}
+.item .v.forte{font-weight:700}.item .v.atrasada{font-weight:700;color:var(--erro)}
+.controle .v{color:var(--tinta2);font-weight:400}
+.meses.parado>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;padding:4px 0}
+.andou{display:block;height:6px;border-radius:3px;background:var(--trilho);margin:7px 0 5px;overflow:hidden}.andou i{display:block;height:100%;background:var(--marca)}
 /* navegação */
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav>div{max-width:680px;margin:0 auto;display:flex}
@@ -140,6 +166,7 @@ nav .sel{position:absolute;top:6px;left:calc(50% + 6px);background:var(--erro);c
 .seg{display:flex;gap:6px;margin-top:5px}
 .seg button{flex:1;min-height:46px;border-radius:10px;border:1px solid var(--contorno);background:var(--papel);color:var(--tinta);font-size:15px;display:flex;align-items:center;justify-content:center;padding:4px 6px;text-align:center}
 .seg button[aria-pressed=true]{border:2px solid var(--marca);font-weight:700;background:var(--papel2)}
+.seg.varios{flex-wrap:wrap}.seg.varios button{flex:1 0 calc(50% - 6px)}.seg.varios button:first-child{flex-basis:100%}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opcao{display:flex;align-items:center;gap:14px;width:100%;background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:16px;margin-top:10px}
 .opcao svg{width:28px;height:28px;color:var(--marca);flex:none}
